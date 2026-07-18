@@ -1,0 +1,49 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true,
+
+    /* Path aliases (mirror vite.config.ts). Resolved relative to this file.
+       Each alias needs a bare mapping (→ folder index) and a wildcard one. */
+    "paths": {
+      "@/*": ["./src/*"],
+      "@components": ["./src/components"],
+      "@components/*": ["./src/components/*"],
+      "@hooks": ["./src/hooks"],
+      "@hooks/*": ["./src/hooks/*"],
+      "@services": ["./src/services"],
+      "@services/*": ["./src/services/*"],
+      "@engines": ["./src/engines"],
+      "@engines/*": ["./src/engines/*"],
+      "@state": ["./src/state"],
+      "@state/*": ["./src/state/*"],
+      "@utils": ["./src/utils"],
+      "@utils/*": ["./src/utils/*"],
+      "@types": ["./src/types"],
+      "@types/*": ["./src/types/*"],
+      "@config": ["./src/config"],
+      "@config/*": ["./src/config/*"]
+    }
+  },
+  "include": ["src"]
+}

@@ -1,0 +1,2 @@
+# Place the MediaPipe `hand_landmarker.task` model here for offline/local use.
+# By default the app loads the model from the official CDN (see src/config/app.config.ts).

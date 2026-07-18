@@ -1,0 +1,234 @@
+@import 'tailwindcss';
+
+/* Custom theme tokens (Tailwind v4 CSS-first config). These generate utilities
+   like `text-tracking-yellow`, `bg-complete-green`, `border-complete-green`, and
+   are also available as the CSS vars used below and on canvas (see constants). */
+@theme {
+  --color-tracking-yellow: #ffd700;
+  --color-complete-green: #22c55e;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Fullscreen stage that stacks all layers. */
+.app-stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Every layer fills the stage; z-order is set per-modifier below. */
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Webcam background, mirrored like a selfie camera. */
+.layer--webcam {
+  object-fit: cover;
+  transform: scaleX(-1);
+  z-index: 0;
+}
+
+/* Puzzle grid + pieces sit above the webcam. */
+.layer--puzzle {
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Hand skeleton + bounding box sit above the puzzle, ignore pointer events. */
+.layer--overlay {
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Three.js scene sits above the overlay, transparent background. */
+.layer--scene {
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* UI controls sit on top and are interactive. */
+.layer--ui {
+  z-index: 4;
+}
+
+/* Gesture icon floats above everything, never blocks pointer events. */
+.layer--gesture {
+  z-index: 5;
+  pointer-events: none;
+}
+
+.gesture-indicator {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(6px);
+  transition:
+    transform 120ms ease,
+    background 120ms ease,
+    border-color 120ms ease;
+}
+
+.gesture-indicator--pinch {
+  border-color: #38bdf8;
+}
+.gesture-indicator--fist {
+  border-color: #f87171;
+}
+.gesture-indicator--open {
+  border-color: #4ade80;
+}
+
+/* Confirmed pinch hold: emphasize + pulse. */
+.gesture-indicator.is-holding {
+  background: rgba(56, 189, 248, 0.85);
+  border-color: #38bdf8;
+  transform: translate(-50%, -50%) scale(1.15);
+  animation: gesture-pulse 1s ease-in-out infinite;
+}
+
+@keyframes gesture-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(56, 189, 248, 0);
+  }
+}
+/* Note: ControlPanel badges now use Tailwind utility classes (Session 1). */
+
+/* Loading screen fade-in + spinner. */
+.loading-screen {
+  animation: fade-in 200ms ease-out;
+}
+
+.loading-spinner {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.15);
+  border-top-color: #facc15;
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* StatusBar text slides up + fades in when the message changes. */
+.status-text {
+  animation: status-slide 260ms ease-out;
+}
+
+@keyframes status-slide {
+  from {
+    opacity: 0;
+    transform: translateY(60%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Toast entrance. */
+.toast {
+  animation: toast-in 200ms ease-out;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Green completion flash (before the shatter). */
+.completion-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: var(--color-complete-green);
+  animation: completion-flash 300ms ease-out forwards;
+}
+
+@keyframes completion-flash {
+  0% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Countdown overlay number (PhotoBooth). Re-mounted per tick to replay anim. */
+.countdown-number {
+  font-size: clamp(120px, 40vmin, 240px);
+  line-height: 1;
+  text-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+  animation: countdown-pop 1s ease-out;
+}
+
+@keyframes countdown-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
